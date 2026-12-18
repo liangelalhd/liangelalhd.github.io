@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erebooth · Deep dive · Angela Li</title>
+<title>Erebooth, Coffee break · Angela Li</title>
 <meta name="description" content="Angela Li — product designer at Carnegie Mellon (MDes), concept artist by training. Case studies in research, systems and interaction design.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B2545'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#ECE9E4}
-a{color:#151311}
-.lnk{text-decoration:none;border-bottom:1px solid #151311;padding-bottom:2px}
+body{margin:0;background:#F4F3EF}
+a{color:#0E0E0E}
+.lnk{text-decoration:none;border-bottom:1px solid #0E0E0E;padding-bottom:2px}
 .tab{padding:8px 16px;border-radius:999px;font-size:14px;text-decoration:none}
 .splash{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
-.splash.lite{background:linear-gradient(180deg,#D8F3F7 0%,#8ED6E4 100%);animation:drain 1s cubic-bezier(.7,0,.2,1) .45s forwards}
-.splash.deep{background:linear-gradient(180deg,#0F3B5E 0%,#05182A 100%);animation:clear .8s ease 1.7s forwards}
+.splash.lite{background:linear-gradient(180deg,#F3EADF 0%,#E4D2BB 100%);animation:drain 1s cubic-bezier(.7,0,.2,1) .45s forwards}
+.splash.deep{background:linear-gradient(180deg,#5A3A28 0%,#2E1D14 100%);animation:clear .8s ease 1.7s forwards}
 @keyframes drain{to{transform:translateY(-100%)}}
 @keyframes clear{to{opacity:0;visibility:hidden}}
 .splash .lbl{font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.1em}
-.splash.lite .lbl{color:#0B2545}
-.splash.deep .lbl{color:#9FD8E6}
+.splash.lite .lbl{color:#2E1D14}
+.splash.deep .lbl{color:#E8D3B8}
 .splash .b{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);animation:rise 1.8s ease-in forwards}
 .b1{left:12%;width:14px;height:14px}.b2{left:24%;width:8px;height:8px;animation-delay:.15s!important}.b3{left:38%;width:20px;height:20px;animation-delay:.3s!important}.b4{left:52%;width:10px;height:10px;animation-delay:.05s!important}.b5{left:63%;width:16px;height:16px;animation-delay:.25s!important}.b6{left:74%;width:7px;height:7px;animation-delay:.4s!important}.b7{left:86%;width:12px;height:12px;animation-delay:.1s!important}.b8{left:45%;width:6px;height:6px;animation-delay:.5s!important}
 @keyframes rise{to{transform:translateY(-120vh)}}
@@ -27,6 +27,53 @@ a{color:#151311}
 .depth{font-family:'Geist',sans-serif;font-size:72px;font-weight:300;color:#FFFFFF;letter-spacing:-.03em;counter-reset:d var(--d);animation:count 1.4s cubic-bezier(.2,.6,.2,1) .1s forwards}
 .depth::after{content:counter(d) " m"}
 @keyframes count{to{--d:18}}
+@media (prefers-reduced-motion: reduce){.splash{display:none}}
+.splash .fig{overflow:visible;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.splash.lite .fig{stroke:#3A2418}.splash.deep .fig{stroke:#F1E6D8}
+.splash .fig .ground{opacity:.35}
+.splash .fig *{transform-box:view-box}
+.splash.lite{animation:drain .55s cubic-bezier(.7,0,.2,1) 1.05s forwards}
+.splash.deep{animation:clear .7s ease 1.75s forwards}
+.walker{animation:walkx 1.1s linear forwards}
+@keyframes walkx{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+.bob{animation:bob .275s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.legA,.legB,.armB{transform-origin:62px 86px}
+.armB{transform-origin:62px 50px;animation:swing .55s ease-in-out infinite alternate}
+.legA{animation:swing .55s ease-in-out infinite alternate}
+.legB{animation:swing .55s ease-in-out infinite alternate-reverse}
+@keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+.sip{transform-origin:74px 74px;animation:sip 1.5s ease-in-out .15s forwards}
+@keyframes sip{0%{transform:rotate(0)}40%,62%{transform:rotate(-38deg)}100%{transform:rotate(0)}}
+.steam{opacity:0;animation:steam 1.2s ease-out infinite}
+.steam.s2{animation-delay:.45s}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
+.hl{padding:0 .12em;margin:0 -.12em;border-radius:.35em .2em .45em .25em;background-image:linear-gradient(100deg,rgba(255,214,74,0) 0%,rgba(255,214,74,.85) 2.5%,rgba(255,214,74,.68) 50%,rgba(255,214,74,.85) 97%,rgba(255,214,74,0) 100%);background-repeat:no-repeat;background-position:0 78%;background-size:0% 58%;transition:background-size .6s cubic-bezier(.3,.7,.3,1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cta:hover .hl,.cta.in .hl{background-size:100% 58%}
+.cta .go{transition:transform .2s ease}.cta:hover .go{transform:translateX(4px)}
+
+
+/*cups*/
+.splash .cup{overflow:visible;display:block}
+.splash .cup *{transform-box:view-box}
+.splash.lite{transform:none;animation:clear .45s ease 1.3s forwards}
+.splash.deep{animation:clear .5s ease 2.1s forwards}
+.tk-lid{transform-origin:100px 62px;animation:lid .62s cubic-bezier(.3,.9,.4,1) .12s both}
+@keyframes lid{0%{transform:translate(-18px,-110px) rotate(-14deg);opacity:0}25%{opacity:1}70%{transform:translate(0,4px) rotate(0) scale(1.03,.9)}85%{transform:translate(0,-2px) scale(.99,1.03)}100%{transform:none}}
+.tk-body{transform-origin:100px 205px;animation:squish .3s ease-out .55s both}
+@keyframes squish{50%{transform:scale(1.03,.97)}100%{transform:none}}
+.tk-click path{opacity:0;stroke-dasharray:16;stroke-dashoffset:16;animation:click .38s ease-out .6s forwards}
+@keyframes click{30%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-16}}
+.splash .st{opacity:0;animation:steam 1.1s ease-out infinite}
+.tk-steam .s1{animation-delay:.85s}.tk-steam .s2{animation-delay:1.1s}
+.pr-steam .s1{animation-delay:1.75s}.pr-steam .s2{animation-delay:1.95s}.pr-steam .s3{animation-delay:2.1s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}35%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.pr-pot{transform-origin:96px 112px;animation:tilt 2s cubic-bezier(.45,0,.3,1) .05s both}
+@keyframes tilt{0%{transform:translate(-30px,10px) rotate(0);opacity:0}12%{opacity:1;transform:translate(0,0) rotate(0)}26%,72%{transform:translate(8px,-6px) rotate(52deg)}88%,100%{transform:translate(0,0) rotate(0)}}
+.pr-stream{stroke-dasharray:130;stroke-dashoffset:130;animation:stream 1.35s linear .5s both}
+@keyframes stream{0%{stroke-dashoffset:130}14%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:-130}}
+.pr-fill{transform:translateY(84px);animation:fill 1.15s cubic-bezier(.3,0,.5,1) .62s both}
+@keyframes fill{to{transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.splash{display:none}}
 
 /* responsive + site-only */
@@ -44,146 +91,176 @@ img{max-width:100%}
   .proj .hov{opacity:1 !important;background:transparent !important;align-items:flex-end !important;justify-content:flex-end !important;padding:12px;gap:10px !important}
   .proj .dive{width:84px !important;height:84px !important;font-size:13px !important}
 }
-.dive-out{position:fixed;inset:0;z-index:999;pointer-events:none;transform:translateY(100%);transition:transform .55s cubic-bezier(.7,0,.3,1)}
-.dive-out.on{transform:translateY(0)}
-.dive-out.lite{background:linear-gradient(180deg,#D8F3F7 0%,#8ED6E4 100%)}
-.dive-out.deep{background:linear-gradient(180deg,#0F3B5E 0%,#05182A 100%)}
+.dive-out{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.dive-out.deep{transition-duration:.6s}
+@media (hover:hover) and (pointer:fine){html.pencil,html.pencil *{cursor:none !important}}
+.pen-ring{position:absolute;pointer-events:none;overflow:visible;z-index:9998;transition:opacity .3s}
+.pen-ring path{fill:none;stroke:#2B2B29;stroke-linecap:round;transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.3,1)}
+.dive-out.on{opacity:1}
+.dive-out.lite{background:linear-gradient(180deg,#F3EADF 0%,#E4D2BB 100%)}
+.dive-out.deep{background:linear-gradient(180deg,#5A3A28 0%,#2E1D14 100%)}
 </style>
 </head>
 <body>
-<div style="font-family: 'Geist', 'Inter', system-ui, sans-serif; color: #151311; background: #ECE9E4;">
-  <div class="splash deep" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span><span class="b b5"></span><span class="b b6"></span><span class="b b7"></span><span class="b b8"></span><span class="depth"></span><span class="lbl">DEEP DIVE · DESCENDING</span></div>
+<div style="font-family: 'Geist', 'Inter', system-ui, sans-serif; color: #0E0E0E; background: #F4F3EF;">
+  <div class="splash deep" aria-hidden="true"><svg class="cup pour" viewBox="0 0 280 240" width="380" height="326" aria-hidden="true">
+<defs><clipPath id="mugIn"><path d="M127 112 H209 V178 Q209 196 191 196 H145 Q127 196 127 178 Z"/></clipPath></defs>
+<ellipse cx="168" cy="214" rx="56" ry="6" fill="#000" opacity=".25"/>
+<path class="pr-stream" d="M164 74 C 165 100 166 140 166 196" fill="none" stroke="#8A5434" stroke-width="6" stroke-linecap="round"/>
+<g clip-path="url(#mugIn)"><g class="pr-fill">
+<rect x="120" y="120" width="100" height="100" fill="#6B3F26"/>
+<rect x="120" y="120" width="100" height="7" fill="#A86B42"/>
+</g></g>
+<path d="M124 106 H212 V178 Q212 200 190 200 H146 Q124 200 124 178 Z" fill="rgba(241,230,216,.08)" stroke="#F1E6D8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M212 126 q28 0 28 24 q0 24 -28 24" fill="none" stroke="#F1E6D8" stroke-width="8" stroke-linecap="round"/>
+<path d="M134 120 V170" stroke="#F1E6D8" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<g class="pr-pot">
+<path d="M28 44 H86 L96 112 Q98 124 86 124 H28 Q16 124 18 112 Z" fill="#E8D9C4" stroke="#F1E6D8" stroke-width="2" stroke-linejoin="round"/>
+<path d="M24 92 H91" stroke="#C9A27A" stroke-width="6"/>
+<path d="M28 44 H86 L96 112 Q98 124 86 124 H28 Q16 124 18 112 Z" fill="none" stroke="#F1E6D8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M86 50 L104 40" stroke="#F1E6D8" stroke-width="5" stroke-linecap="round"/>
+<path d="M22 58 q-20 0 -20 22 q0 22 20 22" fill="none" stroke="#F1E6D8" stroke-width="7" stroke-linecap="round"/>
+<rect x="22" y="34" width="70" height="12" rx="4" fill="#3A2418" stroke="#F1E6D8" stroke-width="2.4"/>
+</g>
+<g class="pr-steam" fill="none" stroke="#F1E6D8" stroke-width="2.2" stroke-linecap="round" opacity=".6">
+<path class="st s1" d="M156 98 q-5 -7 0 -14 q5 -7 0 -14"/><path class="st s2" d="M172 98 q-5 -7 0 -14 q5 -7 0 -14"/><path class="st s3" d="M188 98 q-5 -7 0 -14 q5 -7 0 -14"/>
+</g>
+</svg><span class="lbl">COFFEE BREAK · THE FULL STORY</span></div>
   <div style="max-width: 1320px; margin: 0 auto; padding: 0 48px; box-sizing: border-box; display: flex; flex-direction: column;">
     <nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; padding: 28px 0; font-size: 15px;">
-      <a href="index.html" style="font-weight: 600; text-decoration: none;">Angela Li</a>
-      <div style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E0DCD5;"><a class="tab" href="erebooth.html" style="color: #6B655D;">Snorkel · 2 min</a><span class="tab" style="background: #151311; color: #ECE9E4;">Deep dive · 5 min</span></div>
+      <div style="display: flex; align-items: center; gap: 20px;"><a href="index.html#work" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #0E0E0E; text-decoration: none; font-size: 14px;">← All work</a><a href="index.html" style="font-weight: 600; text-decoration: none;">Angela Li</a></div>
+      <div style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E9E7E1;"><a class="tab" href="erebooth.html" style="color: #6B6B6B;">Take-out · 2 min</a><span class="tab" style="background: #0E0E0E; color: #F4F3EF;">Coffee break · 5 min</span></div>
     </nav>
     <header style="display: flex; flex-direction: column; gap: 18px; padding: 80px 0 48px;">
-      <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B655D;">03 · 2026</span>
+      <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B;">03 · 2026</span>
       <h1 style="margin: 0; font-size: 64px; font-weight: 600; letter-spacing: -0.03em;">Erebooth</h1>
-      <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #3B3732; max-width: 760px;">A pay-by-the-minute booth for talking to the dead, in a future where people are products.</p>
-      <span style="font-size: 14px; color: #6B655D;">Speculative design · Service · Physical + digital</span>
+      <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #3A3A3A; max-width: 760px;">A pay-by-the-minute booth for talking to the dead, in a future where people become products.</p>
+      <span style="font-size: 14px; color: #6B6B6B;">Speculative design · Service · Physical + digital</span>
       
     </header>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/img-c6ae13cf.jpg" alt="Erebooth in a street at night" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure>
-    <div style="position: sticky; top: 0; z-index: 5; background: rgba(236,233,228,0.94); display: flex; flex-wrap: wrap; gap: 28px; padding: 18px 0; margin-top: 40px; border-bottom: 1px solid #D6D1C9; font-size: 14px;"><a href="#overview" style="text-decoration: none; color: #6B655D;">Overview</a><a href="#world" style="text-decoration: none; color: #6B655D;">The world</a><a href="#people" style="text-decoration: none; color: #6B655D;">People</a><a href="#concept" style="text-decoration: none; color: #6B655D;">Concept</a><a href="#decisions" style="text-decoration: none; color: #6B655D;">Design decisions</a><a href="#journey" style="text-decoration: none; color: #6B655D;">Journey</a><a href="#reflection" style="text-decoration: none; color: #6B655D;">Reflection</a><a href="#" style="text-decoration: none; margin-left: auto;">Back to surface ↑</a></div>
+    <div style="position: sticky; top: 0; z-index: 5; background: rgba(244,243,239,0.94); display: flex; flex-wrap: wrap; gap: 28px; padding: 18px 0; margin-top: 40px; border-bottom: 1px solid #E2E0DA; font-size: 14px;"><a href="#overview" style="text-decoration: none; color: #6B6B6B;">Overview</a><a href="#world" style="text-decoration: none; color: #6B6B6B;">The world</a><a href="#people" style="text-decoration: none; color: #6B6B6B;">People</a><a href="#concept" style="text-decoration: none; color: #6B6B6B;">Concept</a><a href="#decisions" style="text-decoration: none; color: #6B6B6B;">Decisions</a><a href="#journey" style="text-decoration: none; color: #6B6B6B;">Journey</a><a href="#reflection" style="text-decoration: none; color: #6B6B6B;">Reflection</a><a href="#" style="text-decoration: none; margin-left: auto;">Back to top ↑</a></div>
+    <section aria-label="Team and my role" style="display: flex; flex-direction: column; gap: 20px; padding: 64px 0 0;">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Who did what</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;"><div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 12px; border: 1.5px solid #0E0E0E;"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .06em;">MY PART</span><span style="font-size: 18px; font-weight: 600;">Angela Li (me)</span><span style="font-size: 15px; line-height: 1.55; opacity: .85;">Led the visual design: the booth’s exterior and interior, the street scenes, the journey map and storyboards.</span></div><div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.12);"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .06em;">TEAMMATE</span><span style="font-size: 18px; font-weight: 600;">Eunbi Cho</span><span style="font-size: 15px; line-height: 1.55; opacity: .85;">Designed the booth’s interface and screens, created the presentation deck, and built the world and persona with me.</span></div></div>
+    </section>
     <section id="overview" aria-label="Overview" style="display: grid; grid-template-columns: 7fr 5fr; gap: 64px; padding: 80px 0 0;">
       <div style="display: flex; flex-direction: column; gap: 40px;">
-        <div style="display: flex; flex-direction: column; gap: 12px;"><h2 style="margin: 0; font-size: 22px; font-weight: 600;">The Challenge</h2><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">In our future, a brain chip can hold a person&#x27;s memory, and one corporation owns all of it. The rich buy new bodies. Everyone else loses people early and can&#x27;t afford the hardware to hear them again.</p></div>
-        <div style="display: flex; flex-direction: column; gap: 12px;"><h2 style="margin: 0; font-size: 22px; font-weight: 600;">The Solution</h2><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">Erebooth, a shared neighborhood booth. Bring the chip, pay by the minute, and talk to them again. Even grief comes in tiers: sound only, sound + AR, or full NeuroLink.</p></div>
+        <div style="display: flex; flex-direction: column; gap: 12px;"><h2 style="margin: 0; font-size: 22px; font-weight: 600;">The Challenge</h2><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">In our future, a brain chip can hold a person’s memory, and one corporation owns all of it. The rich buy new bodies, while everyone else loses people early and can’t afford the hardware to hear them again.</p></div>
+        <div style="display: flex; flex-direction: column; gap: 12px;"><h2 style="margin: 0; font-size: 22px; font-weight: 600;">The Solution</h2><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">Erebooth is a shared neighborhood booth: bring the chip, pay by the minute, and talk to them again. It comes in three tiers: Low is sound only, Mid adds AR, and High is full NeuroLink.</p></div>
       </div>
-      <div style="display: flex; flex-direction: column; font-size: 15px; border-top: 1px solid #D6D1C9;"><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #D6D1C9;"><span style="color: #6B655D; flex: none;">My role</span><span style="text-align: right;">[Your role]</span></div><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #D6D1C9;"><span style="color: #6B655D; flex: none;">Team</span><span style="text-align: right;">2 · [Teammate name]</span></div><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #D6D1C9;"><span style="color: #6B655D; flex: none;">Timeline</span><span style="text-align: right;">Fall 2026</span></div><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #D6D1C9;"><span style="color: #6B655D; flex: none;">Visuals</span><span style="text-align: right;">Hand sketches → Google Stitch + Gemini</span></div></div>
+      <div style="display: flex; flex-direction: column; font-size: 15px; border-top: 1px solid #E2E0DA;"><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #E2E0DA;"><span style="color: #6B6B6B; flex: none;">My role</span><span style="text-align: right;">Booth form, interior, scenes, journey</span></div><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #E2E0DA;"><span style="color: #6B6B6B; flex: none;">Team</span><span style="text-align: right;">Angela Li, Eunbi Cho</span></div><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #E2E0DA;"><span style="color: #6B6B6B; flex: none;">Timeline</span><span style="text-align: right;">Fall 2026</span></div><div style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #E2E0DA;"><span style="color: #6B6B6B; flex: none;">Visuals</span><span style="text-align: right;">Hand sketches → Google Stitch → hand paintover</span></div></div>
     </section>
     <section id="world" aria-label="The world" style="display: flex; flex-direction: column; gap: 72px; padding: 120px 0 0;">
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #151311; padding-top: 16px;">
-        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B655D;">01 · <span style="color: #A0601A;">−5 m</span></span>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #0E0E0E; padding-top: 16px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B;">01</span>
         <h2 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em;">The world</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
-    <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">What if a person is also a product?</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">Once a brain chip can hold a memory, the line between person and product disappears. Chips are for sale, organs are for sale, and so is the person.</p>
+    <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">A future where people become products</h3></div>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">Once a brain chip can hold a memory, the line between person and product disappears. Chips are for sale, organs are for sale, and so is the person.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_02.jpg" alt="A person is also a product" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
 <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">Who holds the power?</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">One corporation owns all brain-chip technology. The upper class buys new bodies to live longer. The lower class, our main target, loses people early and can’t afford the hardware.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">One corporation owns all brain-chip technology. The upper class buys new bodies to live longer, while the lower class, our main audience, loses people early and can’t afford the hardware.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_08.jpg" alt="Class pyramid" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
     </section>
     <section id="people" aria-label="People" style="display: flex; flex-direction: column; gap: 72px; padding: 120px 0 0;">
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #151311; padding-top: 16px;">
-        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B655D;">02 · <span style="color: #A0601A;">−10 m</span></span>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #0E0E0E; padding-top: 16px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B;">02</span>
         <h2 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em;">People</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">Who is it for?</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">David Martinez, 26, collects old metal at night. His mom died 8 months ago. He has her chip but can’t afford his own machine, so he pays to hear her voice for 6 minutes at a time.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">David Martinez, 26, collects old metal at night. His mom died 8 months ago. He has her chip but can’t afford his own machine, so he pays to hear her voice for 6 minutes at a time.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_17.jpg" alt="Persona: David Martinez" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
-<blockquote style="margin: 0; padding: 56px 0; border-top: 1px solid #D6D1C9; border-bottom: 1px solid #D6D1C9; font-size: 32px; font-weight: 500; line-height: 1.35; letter-spacing: -0.015em;">“My mom is gone, but I still talk to her at the Erebooth every night.”<span style="display: block; margin-top: 16px; font-size: 15px; font-weight: 400; color: #6B655D; letter-spacing: 0;">Persona quote, David Martinez</span></blockquote>
+<blockquote style="margin: 0; padding: 56px 0; border-top: 1px solid #E2E0DA; border-bottom: 1px solid #E2E0DA; font-size: 32px; font-weight: 500; line-height: 1.35; letter-spacing: -0.015em;">“My mom is gone, but I still talk to her at the Erebooth every night.”<span style="display: block; margin-top: 16px; font-size: 15px; font-weight: 400; color: #6B6B6B; letter-spacing: 0;">Persona quote, David Martinez</span></blockquote>
 <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">Who else is around the booth?</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">David sits at the center, with the co-op that runs the booth, the repairman, and the people in line who hear everything. Further out: chip dealers and body scrappers, and the corporations selling new bodies.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">David sits at the center, with the co-op that runs the booth, the repairman, and the people in line who hear everything. Further out: chip dealers and body scrappers, and the corporations selling new bodies.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_18.jpg" alt="Onion diagram" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
     </section>
     <section id="concept" aria-label="Concept" style="display: flex; flex-direction: column; gap: 72px; padding: 120px 0 0;">
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #151311; padding-top: 16px;">
-        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B655D;">03 · <span style="color: #A0601A;">−15 m</span></span>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #0E0E0E; padding-top: 16px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B;">03</span>
         <h2 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em;">Concept</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">Even grief has tiers</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">Low: sound only, with forced ads every other minute. Mid: sound plus AR, simple images, no touch. High: NeuroLink, the full experience and privacy, but expensive, with a huge emotional drop afterwards.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">Low: sound only, with forced ads every other minute. Mid: sound plus AR, simple images, no touch. High: NeuroLink, the full experience and privacy, but expensive, with a huge emotional drop afterwards. The tiers themselves are the critique.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_16.jpg" alt="Three tiers" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
 <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">The booth</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">A worn shell that opens 360°, a seat that rises and tilts, and a charging base.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">A worn shell that opens 360°, a seat that rises and tilts, and a charging base.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/img-392ab13c.jpg" alt="Booth renders" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_21.jpg" alt="Views and functions" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
     </section>
-    <section id="decisions" aria-label="Design decisions" style="display: flex; flex-direction: column; gap: 72px; padding: 120px 0 0;">
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #151311; padding-top: 16px;">
-        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B655D;">04 · <span style="color: #A0601A;">−20 m</span></span>
-        <h2 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em;">Design decisions</h2>
+    <section id="decisions" aria-label="How the booth makes its point" style="display: flex; flex-direction: column; gap: 72px; padding: 120px 0 0;">
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #0E0E0E; padding-top: 16px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B;">04</span>
+        <h2 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em;">How the booth makes its point</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">01 · Sized for every body</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">Text and controls stay inside a safe area within ADA touch reach, from a 5th-percentile woman (152.5 cm) to a 95th-percentile man (187 cm).</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">Text and controls stay inside a safe area within ADA touch reach, from a 5th-percentile woman (152.5 cm) to a 95th-percentile man (187 cm).</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_22.jpg" alt="Front view with human scale" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
 <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">02 · Warm light for the dead</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">Warm colors reflect the emotional connection with someone who has passed away. The screen glows from inside the cold shell.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">Warm colors reflect the emotional connection with someone who has passed away. The screen glows from inside the cold shell.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_27.jpg" alt="Interface glowing inside the booth" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
 <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">03 · Recognize, then connect</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">The booth connects to the chip automatically. Tiers can be chosen by eye tracking or by touch.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">The booth connects to the chip automatically, and tiers can be chosen by eye tracking or by touch.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_33.jpg" alt="Auto connect" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
     </section>
     <section id="journey" aria-label="Journey" style="display: flex; flex-direction: column; gap: 72px; padding: 120px 0 0;">
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #151311; padding-top: 16px;">
-        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B655D;">05 · <span style="color: #A0601A;">−25 m</span></span>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #0E0E0E; padding-top: 16px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B;">05</span>
         <h2 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em;">Journey</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">The cheapest tier, step by step</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">Waiting in line, paying what he has, choosing Low while the other options dim, an ad breaking in, the call cut off mid-sentence, then stepping out past the people still waiting.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">Waiting in line, paying what he has, choosing Low while the other options dim, an ad breaking in, the call cut off mid-sentence, then stepping out past the people still waiting.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_32-2.jpg" alt="Journey map, lowest tier" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
 <div style="display: flex; flex-direction: column; gap: 28px;"><div style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px;">
     <div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3;">What money buys</h3></div>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B3732;">The high tier closes the booth, tilts back and gives full privacy. Even there it can glitch, and it still cuts off when the time is up.</p>
+    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3A3A3A;">The high tier closes the booth, tilts back and gives full privacy. Even there it can glitch, and it still cuts off when the time is up.</p>
   </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/ere_37.jpg" alt="High tier storyboard" style="width: 100%; height: auto; display: block; border-radius: 12px;"></figure></div>
     </section>
     <section id="reflection" aria-label="Reflection" style="display: flex; flex-direction: column; gap: 72px; padding: 120px 0 0;">
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #151311; padding-top: 16px;">
-        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B655D;">06 · <span style="color: #A0601A;">−30 m</span></span>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #0E0E0E; padding-top: 16px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B;">06</span>
         <h2 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em;">Reflection</h2>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px;"><div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 22px; font-weight: 600;">[What surprised you]</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3B3732;">[One or two sentences, in your own words.]</p></div><div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 22px; font-weight: 600;">[What you would change]</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3B3732;">[One or two sentences, in your own words.]</p></div><div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 22px; font-weight: 600;">[What you will carry forward]</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3B3732;">[One or two sentences, in your own words.]</p></div></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px;"><div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 22px; font-weight: 600;">Let the product argue.</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3A3A;">The tiers make the inequality visible, so the critique lives in the booth itself, not in a caption.</p></div><div style="display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 22px; font-weight: 600;">A hypothesis, not a proof.</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3A3A;">A speculative future can’t be validated with users. The job is to make the question concrete enough to argue about.</p></div></div>
     </section>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 120px 0 96px; font-size: 17px;">
-      <a href="cmu-dining-deep-dive.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 28px; border-radius: 12px; background: #E0DCD5;"><span style="font-size: 13px; color: #6B655D;">← Previous</span><span style="font-size: 22px; font-weight: 600;">CMU Dining</span></a>
-      <a href="timi-deep-dive.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 28px; border-radius: 12px; background: #E0DCD5; text-align: right;"><span style="font-size: 13px; color: #6B655D;">Next →</span><span style="font-size: 22px; font-weight: 600;">TiMi</span></a>
+      <a href="cmu-dining-deep-dive.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 28px; border-radius: 12px; background: #E9E7E1;"><span style="font-size: 13px; color: #6B6B6B;">← Previous</span><span style="font-size: 22px; font-weight: 600;">CMU Dining</span></a>
+      <a href="timi.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 28px; border-radius: 12px; background: #E9E7E1; text-align: right;"><span style="font-size: 13px; color: #6B6B6B;">Next →</span><span style="font-size: 22px; font-weight: 600;">TiMi</span></a>
     </div>
-    <footer id="contact" aria-label="Contact" style="display: flex; flex-direction: column; gap: 40px; padding: 80px 0 40px; border-top: 1px solid #151311;">
+    <footer id="contact" aria-label="Contact" style="display: flex; flex-direction: column; gap: 40px; padding: 80px 0 40px; border-top: 1px solid #0E0E0E;">
       <div style="display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end;">
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <h2 style="margin: 0; font-size: 56px; font-weight: 600; letter-spacing: -0.025em;">Contact me</h2>
-          <span style="font-size: 18px; color: #6B655D;">Product designer at Carnegie Mellon, open to Summer 2027 internships. Find me underwater, on a motorcycle, or in your inbox.</span>
+          <span style="font-size: 18px; color: #6B6B6B;">Product designer at Carnegie Mellon, open to Summer 2027 internships. Find me underwater, on a motorcycle, or in your inbox.</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 12px; font-size: 17px;">
           <a class="lnk" href="mailto:angelal5@andrew.cmu.edu" style="align-self: flex-start;">angelal5@andrew.cmu.edu</a>
           <div style="display: flex; gap: 24px;"><a class="lnk" href="index.html">Résumé ↗</a><a class="lnk" href="index.html">LinkedIn ↗</a></div>
         </div>
       </div>
-      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #6B655D; padding-top: 40px;"><span>© 2026 Angela Li</span><a href="#" style="color: #6B655D; text-decoration: none;">Back to surface ↑</a></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #6B6B6B; padding-top: 40px;"><span>© 2026 Angela Li</span><a href="#" style="color: #6B6B6B; text-decoration: none;">Back to top ↑</a></div>
     </footer>
   </div>
 </div>

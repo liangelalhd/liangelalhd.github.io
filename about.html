@@ -8,18 +8,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B2545'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFFFFF}
+body{margin:0;background:#F4F3EF}
 a{color:#0E0E0E}
 .lnk{text-decoration:none;border-bottom:1px solid #0E0E0E;padding-bottom:2px}
 .tab{padding:8px 16px;border-radius:999px;font-size:14px;text-decoration:none}
 .splash{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
-.splash.lite{background:linear-gradient(180deg,#D8F3F7 0%,#8ED6E4 100%);animation:drain 1s cubic-bezier(.7,0,.2,1) .45s forwards}
-.splash.deep{background:linear-gradient(180deg,#0F3B5E 0%,#05182A 100%);animation:clear .8s ease 1.7s forwards}
+.splash.lite{background:linear-gradient(180deg,#F3EADF 0%,#E4D2BB 100%);animation:drain 1s cubic-bezier(.7,0,.2,1) .45s forwards}
+.splash.deep{background:linear-gradient(180deg,#5A3A28 0%,#2E1D14 100%);animation:clear .8s ease 1.7s forwards}
 @keyframes drain{to{transform:translateY(-100%)}}
 @keyframes clear{to{opacity:0;visibility:hidden}}
 .splash .lbl{font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.1em}
-.splash.lite .lbl{color:#0B2545}
-.splash.deep .lbl{color:#9FD8E6}
+.splash.lite .lbl{color:#2E1D14}
+.splash.deep .lbl{color:#E8D3B8}
 .splash .b{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);animation:rise 1.8s ease-in forwards}
 .b1{left:12%;width:14px;height:14px}.b2{left:24%;width:8px;height:8px;animation-delay:.15s!important}.b3{left:38%;width:20px;height:20px;animation-delay:.3s!important}.b4{left:52%;width:10px;height:10px;animation-delay:.05s!important}.b5{left:63%;width:16px;height:16px;animation-delay:.25s!important}.b6{left:74%;width:7px;height:7px;animation-delay:.4s!important}.b7{left:86%;width:12px;height:12px;animation-delay:.1s!important}.b8{left:45%;width:6px;height:6px;animation-delay:.5s!important}
 @keyframes rise{to{transform:translateY(-120vh)}}
@@ -44,14 +44,18 @@ img{max-width:100%}
   .proj .hov{opacity:1 !important;background:transparent !important;align-items:flex-end !important;justify-content:flex-end !important;padding:12px;gap:10px !important}
   .proj .dive{width:84px !important;height:84px !important;font-size:13px !important}
 }
-.dive-out{position:fixed;inset:0;z-index:999;pointer-events:none;transform:translateY(100%);transition:transform .55s cubic-bezier(.7,0,.3,1)}
-.dive-out.on{transform:translateY(0)}
-.dive-out.lite{background:linear-gradient(180deg,#D8F3F7 0%,#8ED6E4 100%)}
-.dive-out.deep{background:linear-gradient(180deg,#0F3B5E 0%,#05182A 100%)}
+.dive-out{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.dive-out.deep{transition-duration:.6s}
+@media (hover:hover) and (pointer:fine){html.pencil,html.pencil *{cursor:none !important}}
+.pen-ring{position:absolute;pointer-events:none;overflow:visible;z-index:9998;transition:opacity .3s}
+.pen-ring path{fill:none;stroke:#2B2B29;stroke-linecap:round;transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.3,1)}
+.dive-out.on{opacity:1}
+.dive-out.lite{background:linear-gradient(180deg,#F3EADF 0%,#E4D2BB 100%)}
+.dive-out.deep{background:linear-gradient(180deg,#5A3A28 0%,#2E1D14 100%)}
 </style>
 </head>
 <body>
-<div style="font-family: 'Geist', 'Inter', system-ui, sans-serif; color: #0E0E0E; background: #FFFFFF;">
+<div style="font-family: 'Geist', 'Inter', system-ui, sans-serif; color: #0E0E0E; background: #F4F3EF;">
   <div style="max-width: 1320px; margin: 0 auto; padding: 0 48px; box-sizing: border-box; display: flex; flex-direction: column;">
     <nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; padding: 28px 0; font-size: 15px;">
       <a href="index.html" style="font-weight: 600; text-decoration: none;">Angela Li</a>
@@ -62,10 +66,10 @@ img{max-width:100%}
       </div>
     </nav>
     <section aria-label="Intro" style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px; padding: 100px 0 120px; align-items: start;">
-      <div style="height: 620px; border-radius: 12px; background: #F3F3F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;">PORTRAIT</div>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/portrait.jpg" alt="Angela with her cockatiel perched on her head" style="width: 100%; height: 620px; object-fit: cover; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">ME, AND A VERY OPINIONATED HAT</figcaption></figure>
       <div style="display: flex; flex-direction: column; gap: 28px; padding-top: 8px;">
         <span style="font-size: 18px; color: #737373;">Hi, I'm Angela.</span>
-        <h1 style="margin: 0; font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em;">Four years drawing worlds. Now designing for the people in real ones.</h1>
+        <h1 style="margin: 0; font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em;">Four years drawing worlds. Now designing for the people in real life.</h1>
         <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #3A3A3A;">I'm a concept artist and product designer doing my Master of Design at Carnegie Mellon. I spent four years designing characters, creatures, vehicles and whole worlds. At CMU I'm adding research, systems and prototyping, so the same imagination can work on real problems.</p>
         <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #3A3A3A;">I'm easygoing, I laugh a lot, and I care about the people I work with. I also like my alone time, usually underwater or on a motorcycle.</p>
         <div style="display: flex; flex-direction: column; font-size: 15px; border-top: 1px solid #EAEAEA;">
@@ -75,17 +79,18 @@ img{max-width:100%}
     </section>
     <section aria-label="Concept art" style="display: flex; flex-direction: column; gap: 32px; padding-bottom: 120px;">
       <div style="display: flex; justify-content: space-between; border-top: 1px solid #0E0E0E; padding-top: 14px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;"><span>BEFORE UX: CONCEPT ART</span><span>2020–2024</span></div>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; align-items: start;"><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/lumina.jpg" alt="LUMINA world concept" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">LUMINA · world, environments, characters</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/cicada.jpg" alt="CICADA vehicle" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">CICADA · vehicle concept</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/characters.jpg" alt="Painted figure" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">Characters · sketch to painted figure</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/dragon.jpg" alt="Dragon creature" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">Creature design</figcaption></figure></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; align-items: start;"><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/lumina.jpg" alt="LUMINA world concept" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">LUMINA · world, environments, characters</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/cicada.jpg" alt="CICADA vehicle" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">CICADA · vehicle concept</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/characters.jpg" alt="Painted figure" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">Characters · action scene</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><img src="assets/img/dragon.jpg" alt="Dragon creature" style="width: 100%; height: auto;  border-radius: 12px; display: block;"><figcaption style="font-size: 14px; color: #737373;">Creature design · key frame</figcaption></figure></div>
       <a class="lnk" href="about.html" style="align-self: flex-start; font-size: 17px;">See the full concept art portfolio ↗</a>
     </section>
     <section aria-label="Photography" style="display: flex; flex-direction: column; gap: 32px; padding-bottom: 120px;">
       <div style="display: flex; justify-content: space-between; border-top: 1px solid #0E0E0E; padding-top: 14px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;"><span>PHOTOGRAPHY</span><span>ONGOING</span></div>
-      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px;"><div style="height: 440px; border-radius: 12px; background: #F3F3F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;">PHOTO</div><div style="height: 440px; border-radius: 12px; background: #F3F3F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;">PHOTO</div><div style="height: 440px; border-radius: 12px; background: #F3F3F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;">PHOTO</div></div>
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px;"><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/ph_sunset.jpg" alt="Sunset over the summit observatories, above the clouds" style="width: 100%; height: 440px; object-fit: cover; object-position: center; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">SUNSET ABOVE THE CLOUDS</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/ph_shiba.jpg" alt="A shiba yawning in the sun at a campsite" style="width: 100%; height: 440px; object-fit: cover; object-position: center 60%; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">MID-YAWN</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/ph_bridge.jpg" alt="A boat crossing the river under two bridges" style="width: 100%; height: 440px; object-fit: cover; object-position: center; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">RIVERFRONT, GOLDEN HOUR</figcaption></figure></div><div style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 24px;"><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/ph_dome.jpg" alt="A white observatory dome on red volcanic slopes" style="width: 100%; height: 440px; object-fit: cover; object-position: 62% center; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">THE DOME</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/ph_zaku.jpg" alt="A weathered red mecha model kit" style="width: 100%; height: 440px; object-fit: cover; object-position: 45% center; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">MODEL KIT, WEATHERED BY HAND</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/ph_volcano.jpg" alt="Lava glowing under steam at night" style="width: 100%; height: 440px; object-fit: cover; object-position: center; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">LAVA AT NIGHT</figcaption></figure></div>
     </section>
     <section aria-label="Off the clock" style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px; padding: 14px 0 120px; border-top: 1px solid #0E0E0E;">
       <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;">OFF THE CLOCK</span>
-      <p style="margin: 0; font-size: 30px; line-height: 1.45; letter-spacing: -0.01em;">Scuba diving, motorcycles, camping, sim racing, model making, movies and games, tennis, and eating well.</p>
+      <p style="margin: 0; font-size: 30px; line-height: 1.45; letter-spacing: -0.01em;">Scuba diving, snowboarding, motorcycles, camping, sim racing, model making, movies and games, tennis, and eating well.</p>
     </section>
+    <section aria-label="Off the clock photos" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0 0 120px;"><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/life_dive.jpg" alt="Angela scuba diving over white sand" style="width: 100%; height: 360px; object-fit: cover; object-position: 30% center; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">UNDERWATER</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/life_jump.jpg" alt="Angela mid-air on a snowboard" style="width: 100%; height: 360px; object-fit: cover; object-position: center 35%; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">SNOWBOARDING</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/life_fall.jpg" alt="Angela after a fall on the slope" style="width: 100%; height: 360px; object-fit: cover; object-position: center 55%; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">…AND FALLING</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/life_moto.jpg" alt="A small white motorcycle on a mat in the living room" style="width: 100%; height: 360px; object-fit: cover; object-position: center; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">THE MOTORCYCLE, INDOORS</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/life_camp.jpg" alt="A black SUV parked beside a tent among pine trees" style="width: 100%; height: 360px; object-fit: cover; object-position: center 60%; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">CAMPING</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><img src="assets/img/life_tee.jpg" alt="Holding up a Carnegie Mellon School of Design T-shirt" style="width: 100%; height: 360px; object-fit: cover; object-position: center 40%; border-radius: 12px; display: block;"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #737373;">SCHOOL OF DESIGN</figcaption></figure></section>
     <footer id="contact" aria-label="Contact" style="display: flex; flex-direction: column; gap: 40px; padding: 80px 0 40px; border-top: 1px solid #0E0E0E;">
       <div style="display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end;">
         <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -97,7 +102,7 @@ img{max-width:100%}
           <div style="display: flex; gap: 24px;"><a class="lnk" href="index.html">Résumé ↗</a><a class="lnk" href="index.html">LinkedIn ↗</a></div>
         </div>
       </div>
-      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #737373; padding-top: 40px;"><span>© 2026 Angela Li</span><a href="#" style="color: #737373; text-decoration: none;">Back to surface ↑</a></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #737373; padding-top: 40px;"><span>© 2026 Angela Li</span><a href="#" style="color: #737373; text-decoration: none;">Back to top ↑</a></div>
     </footer>
   </div>
 </div>

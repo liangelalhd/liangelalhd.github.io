@@ -3,10 +3,10 @@
 Static website (plain HTML/CSS/JS, no build step). Works on GitHub Pages as-is.
 
 ## Pages
-- `index.html` — home (scroll, hover a project → Snorkel or Deep dive)
+- `index.html` — home (scroll, hover a project → Take-out or Coffee break)
 - `about.html` — about me + concept art
-- `<project>.html` — Snorkel (short, ~2 min)
-- `<project>-deep-dive.html` — Deep dive (full case study)
+- `<project>.html` — Take-out (short, ~2 min)
+- `<project>-deep-dive.html` — Coffee break (full case study)
 - `prototype/cmu-dining.html` — live CMU Dining prototype (embedded in the CMU Dining deep dive)
 
 ## Put it online with GitHub Pages
