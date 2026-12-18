@@ -54,10 +54,9 @@
       '.lb-x{all:unset;position:absolute;right:20px;top:20px;width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(244,243,239,.12);color:#F4F3EF;font:400 22px/1 Geist,Helvetica,Arial,sans-serif}' +
       '.lb-hint{position:absolute;left:50%;top:22px;transform:translateX(-50%);color:rgba(244,243,239,.7);font:400 13px/1.4 Geist,Helvetica,Arial,sans-serif;white-space:nowrap}' +
       'html.lb-open,html.lb-open body{overflow:hidden}' +
-      'html.pencil .lb,html.pencil .lb *{cursor:grab !important}html.pencil .lb.drag,html.pencil .lb.drag *{cursor:grabbing !important}html.pencil .lb button,html.pencil .lb-x{cursor:pointer !important}' +
-      'html.pencil .zm,html.pencil .zm *{cursor:zoom-in !important}';
+      'html.ringcur .lb,html.ringcur .lb *{cursor:grab !important}html.ringcur .lb.drag,html.ringcur .lb.drag *{cursor:grabbing !important}html.ringcur .lb button,html.ringcur .lb-x{cursor:pointer !important}';
     document.head.appendChild(st);
-    var imgs = Array.prototype.filter.call(document.querySelectorAll('figure img'), function(im){ return !im.closest('a') && !im.closest('.sticker'); });
+    var imgs = Array.prototype.filter.call(document.querySelectorAll('figure img'), function(im){ return !im.closest('a') && !im.closest('.sticker') && !im.closest('.swap'); });
     if(!imgs.length) return;
     imgs.forEach(function(im, i){
       var f = im.parentNode, wrap = document.createElement('span');
@@ -147,89 +146,107 @@
 
   if(!fine) return;
 
-  /* ---------- Pencil cursor + short graphite stroke ---------- */
-  document.documentElement.classList.add('pencil');
-  var NS = 'http://www.w3.org/2000/svg';
-  var pen = document.createElementNS(NS, 'svg');
-  pen.setAttribute('width','22'); pen.setAttribute('height','22'); pen.setAttribute('viewBox','0 0 24 24'); pen.setAttribute('aria-hidden','true');
-  pen.setAttribute('style','position:fixed;left:0;top:0;z-index:10000;pointer-events:none;fill:none;stroke:#0E0E0E;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform:translate(-60px,-60px)');
-  pen.innerHTML = '<path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/>';
-  document.body.appendChild(pen);
-
-  var cv = document.createElement('canvas');
-  cv.setAttribute('aria-hidden','true');
-  cv.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;pointer-events:none';
-  document.body.appendChild(cv);
-  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = window.devicePixelRatio || 1;
-  function size(){ W = window.innerWidth; H = window.innerHeight; cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W+'px'; cv.style.height = H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
-  size(); window.addEventListener('resize', size);
-
-  var TRAIL = false; /* set to true to bring back the graphite stroke */
-  var pts = [], LIFE = 240, running = false;
+  /* ---------- Dot + trailing ring cursor ---------- */
+  document.documentElement.classList.add('ringcur');
+  var dot = document.createElement('div'), ring = document.createElement('div');
+  dot.className = 'cur-dot'; ring.className = 'cur-ring'; ring.innerHTML = '<span></span>';
+  dot.setAttribute('aria-hidden','true'); ring.setAttribute('aria-hidden','true');
+  document.body.appendChild(ring); document.body.appendChild(dot);
+  var lbl = ring.firstChild, mx = -100, my = -100, rx = -100, ry = -100, state = '', shown = false;
+  function stateFor(t){
+    if(!t || !t.closest) return '';
+    if(t.closest('.lb')) return 'off';
+    if(t.closest('.zm')) return 'zoom';
+    if(t.closest('a[href], button, .cta')) return 'link';
+    return '';
+  }
   document.addEventListener('mousemove', function(e){
-    pen.style.transform = 'translate(' + (e.clientX - 3.7) + 'px,' + (e.clientY - 18.3) + 'px)';
-    if(TRAIL && !reduce){ pts.push({x:e.clientX, y:e.clientY, t:performance.now()}); if(!running){ running = true; requestAnimationFrame(loop); } }
+    mx = e.clientX; my = e.clientY;
+    if(!shown){ rx = mx; ry = my; shown = true; dot.style.opacity = ring.style.opacity = ''; }
+    var s = stateFor(e.target);
+    if(s !== state){ state = s; ring.className = 'cur-ring' + (s ? ' is-' + s : ''); dot.className = 'cur-dot' + (s ? ' is-' + s : '');
+      lbl.textContent = s === 'view' ? 'View' : (s === 'zoom' ? 'Zoom' : ''); }
   });
-  document.addEventListener('mouseleave', function(){ pen.style.transform = 'translate(-60px,-60px)'; });
-  window.addEventListener('scroll', function(){ pts = []; }, {passive:true});
-  function rnd(i,k){ var s = Math.sin(i*12.9898 + k*78.233)*43758.5453; return s - Math.floor(s); }
-  function loop(){
-    var now = performance.now();
-    pts = pts.filter(function(p){ return now - p.t < LIFE; });
-    ctx.clearRect(0,0,W,H); ctx.lineCap = 'round';
-    for(var i=2;i<pts.length;i++){
-      var p0=pts[i-2], p1=pts[i-1], p2=pts[i], a = 1 - (now - p2.t)/LIFE;
-      var mx1=(p0.x+p1.x)/2, my1=(p0.y+p1.y)/2, mx2=(p1.x+p2.x)/2, my2=(p1.y+p2.y)/2;
-      for(var k=0;k<3;k++){
-        var o=(rnd(i,k)-.5)*1.3;
-        ctx.strokeStyle = 'rgba(55,55,52,' + (a*(.2+rnd(i,k+5)*.25)) + ')';
-        ctx.lineWidth = .4 + a*(.5+rnd(i,k+9)*.6);
-        ctx.beginPath(); ctx.moveTo(mx1+o,my1-o); ctx.quadraticCurveTo(p1.x+o,p1.y-o,mx2+o,my2-o); ctx.stroke();
+  document.addEventListener('mousedown', function(){ ring.classList.add('down'); });
+  document.addEventListener('mouseup', function(){ ring.classList.remove('down'); });
+  document.addEventListener('mouseleave', function(){ shown = false; dot.style.opacity = ring.style.opacity = '0'; });
+  document.querySelectorAll('iframe').forEach(function(f){
+    f.addEventListener('mouseenter', function(){ shown = false; dot.style.opacity = ring.style.opacity = '0'; });
+  });
+  (function loop(){
+    var k = reduce ? 1 : 0.2;
+    rx += (mx - rx) * k; ry += (my - ry) * k;
+    dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    requestAnimationFrame(loop);
+  })();
+
+})();
+
+/* ---------- Homepage: dot paper that clears behind text ---------- */
+(function(){
+  var hero = document.querySelector('.hero');
+  if(!hero) return;
+  var cv = document.createElement('canvas');
+  cv.className = 'hero-dots'; cv.setAttribute('aria-hidden','true');
+  hero.insertBefore(cv, hero.firstChild);
+  document.documentElement.classList.add('js-dots');
+  var ctx = cv.getContext('2d'), G = 24, BASE = .09, HOT = .32, R = 160, PAD = 8, FEATHER = 14;
+  var W = 0, H = 0, ox = 0, oy = 0, boxes = [], mx = -9999, my = -9999, raf = 0;
+  function measure(){
+    var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    W = r.width; H = r.height; ox = r.left; oy = r.top;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    boxes = [];
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, rg = document.createRange();
+    while((n = walk.nextNode())){
+      if(!n.nodeValue.trim()) continue;
+      rg.selectNodeContents(n);
+      var rs = rg.getClientRects();
+      for(var i=0;i<rs.length;i++){
+        var b = rs[i];
+        if(b.bottom < oy || b.top > oy+H || !b.width) continue;
+        boxes.push([b.left-ox-PAD, b.top-oy-PAD, b.right-ox+PAD, b.bottom-oy+PAD]);
       }
     }
-    if(pts.length){ requestAnimationFrame(loop); } else { running = false; ctx.clearRect(0,0,W,H); }
+    draw();
   }
-
-  /* ---------- Hand-drawn circle on links and project images ---------- */
-  function ringPath(w,h,s,px,py,o,pw){
-    var cx=w/2, cy=h/2, rx=w/2+px, ry=h/2+py, N=80, P=[], amp=Math.min(3.5, 1.4 + Math.max(w,h)/300);
-    for(var i=0;i<=N*1.1;i++){ var th=-2.4+i/N*Math.PI*2; var wob=amp*Math.sin(2*th+s)+amp*.55*Math.sin(3*th+s*1.7)+o+(i/N)*2.5;
-      var c=Math.cos(th), sn=Math.sin(th); var ux=Math.sign(c)*Math.pow(Math.abs(c),pw), uy=Math.sign(sn)*Math.pow(Math.abs(sn),pw);
-      P.push([cx+ux*(rx+wob), cy+uy*(ry+wob*.7)]); }
-    var d='M'+P[0][0].toFixed(1)+','+P[0][1].toFixed(1);
-    for(var j=1;j<P.length-1;j++){ var mx=(P[j][0]+P[j+1][0])/2, my=(P[j][1]+P[j+1][1])/2; d+=' Q'+P[j][0].toFixed(1)+','+P[j][1].toFixed(1)+' '+mx.toFixed(1)+','+my.toFixed(1); }
-    return d;
+  function textFade(x,y){
+    var m = 1;
+    for(var i=0;i<boxes.length;i++){
+      var b = boxes[i];
+      var dx = Math.max(b[0]-x, 0, x-b[2]), dy = Math.max(b[1]-y, 0, y-b[3]);
+      if(dx > FEATHER || dy > FEATHER) continue;
+      var d = Math.sqrt(dx*dx+dy*dy);
+      if(d === 0) return 0;
+      if(d < FEATHER) m = Math.min(m, d/FEATHER);
+    }
+    return m;
   }
-  function target(el){
-    if(!el || !el.closest) return null;
-    if(el.closest('.cta') || el.closest('#welcome')) return null;
-    if(el.closest('.dive')) return el.closest('.media');
-    return el.closest('.media') || el.closest('a[href]');
+  function draw(){
+    raf = 0;
+    ctx.clearRect(0,0,W,H);
+    var lx = mx-ox, ly = my-oy, fadeStart = H*.45;
+    for(var y = G/2; y < H; y += G){
+      var vf = y < fadeStart ? 1 : Math.max(0, 1-(y-fadeStart)/(H-fadeStart));
+      if(!vf) continue;
+      for(var x = (W/2)%G; x < W; x += G){
+        var t = textFade(x,y); if(!t) continue;
+        var dx = x-lx, dy = y-ly, d = Math.sqrt(dx*dx+dy*dy);
+        var h = d < R ? 1-d/R : 0;
+        var a = (BASE + (HOT-BASE)*h*h) * vf * t;
+        if(a < .01) continue;
+        ctx.fillStyle = 'rgba(14,14,14,'+a.toFixed(3)+')';
+        ctx.beginPath(); ctx.arc(x, y, 1 + .3*h, 0, 6.2832); ctx.fill();
+      }
+    }
   }
-  var current = null;
-  function draw(el){
-    var r = el.getBoundingClientRect(); if(r.width < 4 || r.height < 4) return;
-    var big = el.classList.contains('media') || r.height > 120;
-    var px = big ? 14 : 12, py = big ? 14 : 8, s = Math.random()*6.28;
-    var svg = document.createElementNS(NS,'svg');
-    svg.setAttribute('class','pen-ring'); svg.setAttribute('aria-hidden','true');
-    svg.setAttribute('width', r.width); svg.setAttribute('height', r.height);
-    svg.style.left = (r.left + window.scrollX) + 'px'; svg.style.top = (r.top + window.scrollY) + 'px';
-    [[0,.7,1.4],[.8,.28,.8],[-.7,.22,.7]].forEach(function(S){
-      var p = document.createElementNS(NS,'path'); p.setAttribute('d', ringPath(r.width,r.height,s,px,py,S[0],big?0.32:1));
-      p.style.strokeWidth = S[2]; p.style.opacity = S[1]; svg.appendChild(p);
-    });
-    document.body.appendChild(svg);
-    svg.querySelectorAll('path').forEach(function(p){ var L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=reduce?0:L; p.getBoundingClientRect(); p.style.strokeDashoffset=0; });
-    return svg;
-  }
-  document.addEventListener('mouseover', function(e){
-    var t = target(e.target);
-    if(t === (current && current.el)) return;
-    if(current){ var old = current.svg; if(old){ old.style.opacity = 0; setTimeout(function(){ old.remove(); }, 320); } current = null; }
-    if(t){ current = {el:t, svg:draw(t)}; }
-  });
-  window.addEventListener('scroll', function(){
-    if(current && current.svg){ var r=current.el.getBoundingClientRect(); current.svg.style.left=(r.left+window.scrollX)+'px'; current.svg.style.top=(r.top+window.scrollY)+'px'; }
-  }, {passive:true});
+  function queue(){ if(!raf) raf = requestAnimationFrame(draw); }
+  document.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; var r = cv.getBoundingClientRect(); ox = r.left; oy = r.top; queue(); });
+  window.addEventListener('scroll', function(){ var r = cv.getBoundingClientRect(); oy = r.top; ox = r.left; queue(); }, {passive:true});
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
 })();

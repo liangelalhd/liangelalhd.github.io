@@ -23,6 +23,11 @@ a{color:#0E0E0E}
 .dive.deep{background:#2E1D14;color:#FFFFFF}
 .dive.deep:hover{box-shadow:0 0 0 10px rgba(232,211,184,.42),0 0 0 22px rgba(232,211,184,.18)}
 }
+html,body{overflow-x:clip}
+.hero{position:relative;z-index:0}
+.hero::before,.hero::after{content:'';position:absolute;left:50%;width:100vw;margin-left:-50vw;top:-140px;bottom:-60px;background-size:24px 24px;z-index:-1;pointer-events:none}
+.hero::before{background-image:radial-gradient(rgba(14,14,14,.075) 1px,transparent 1.3px);-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.hero::after{background-image:radial-gradient(rgba(14,14,14,.28) 1.1px,transparent 1.4px);-webkit-mask-image:radial-gradient(160px circle at var(--mx,-999px) var(--my,-999px),#000,transparent 70%);mask-image:radial-gradient(160px circle at var(--mx,-999px) var(--my,-999px),#000,transparent 70%)}
 .sticker{transform:rotate(-4deg);transition:transform .3s ease}
 .sticker:hover{transform:rotate(2deg) scale(1.04)}
 @media (prefers-reduced-motion: reduce){.dive.deep:hover::before,}
@@ -46,10 +51,28 @@ img{max-width:100%}
 }
 .dive-out{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .4s ease}
 .dive-out.deep{transition-duration:.6s}
-@media (hover:hover) and (pointer:fine){html.pencil,html.pencil *{cursor:none !important}}
-.pen-ring{position:absolute;pointer-events:none;overflow:visible;z-index:9998;transition:opacity .3s}
-.pen-ring path{fill:none;stroke:#2B2B29;stroke-linecap:round;transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.3,1)}
 .dive-out.on{opacity:1}
+@media (hover:hover) and (pointer:fine){html.ringcur,html.ringcur *{cursor:none !important}}
+.hero-dots{position:absolute;left:50%;width:100vw;margin-left:-50vw;top:-140px;height:calc(100% + 200px);z-index:-1;pointer-events:none}
+html.js-dots .hero::before,html.js-dots .hero::after{display:none}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:10000}
+.cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#0E0E0E;transition:opacity .2s,width .2s,height .2s,margin .2s}
+.cur-dot.is-view,.cur-dot.is-zoom{opacity:0}
+.cur-ring{width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:1px solid rgba(14,14,14,.45);display:flex;align-items:center;justify-content:center;transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),margin .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,opacity .2s}
+.cur-ring span{font:500 11px/1 Geist,Helvetica,Arial,sans-serif;color:#F4F3EF;letter-spacing:.01em}
+.cur-ring.is-link{width:34px;height:34px;margin:-17px 0 0 -17px;border-color:#0E0E0E;background:rgba(14,14,14,.06)}
+.cur-ring.is-view,.cur-ring.is-zoom{width:58px;height:58px;margin:-29px 0 0 -29px;background:#0E0E0E;border-color:#0E0E0E}
+.cur-ring.is-off,.cur-dot.is-off,html.lb-open .cur-ring,html.lb-open .cur-dot{opacity:0}
+.cur-ring.down{width:16px;height:16px;margin:-8px 0 0 -8px}
+html,body{overflow-x:clip}
+.media img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .media img{transform:scale(1.035)}
+.media{overflow:hidden}
+a.lnk,nav a,.tab,footer a{display:inline-block;transition:transform .2s ease}
+a.lnk:hover,nav a:hover,a.tab:hover,footer a:hover{transform:scale(1.06)}
+.zm img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.zm{overflow:hidden;border-radius:12px}
+.zm:hover img{transform:scale(1.02)}
 .dive-out.lite{background:linear-gradient(180deg,#F3EADF 0%,#E4D2BB 100%)}
 .dive-out.deep{background:linear-gradient(180deg,#5A3A28 0%,#2E1D14 100%)}
 </style>
@@ -87,18 +110,18 @@ html.seen #welcome{display:none}
       </div>
     </nav>
 
-    <section aria-label="Intro" style="display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; padding: 120px 0 100px;">
+    <section class="hero" aria-label="Intro" style="display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; padding: 120px 0 100px;">
       <div style="display: flex; flex-direction: column; gap: 28px;">
         <span style="font-size: 18px; color: #737373;">Hi, I'm Angela.</span>
-        <h1 style="margin: 0; font-size: 56px; font-weight: 600; line-height: 1.08; letter-spacing: -0.025em;">I used to design dragons. Now I design for people.</h1>
+        <h1 style="margin: 0; font-size: 56px; font-weight: 600; line-height: 1.08; letter-spacing: -0.025em;">I used to design imaginative worlds and characters. Now I design for people.</h1>
         <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #3A3A3A; max-width: 620px;">Product designer with a concept art background, focused on research, systems and prototyping. Off the clock: underwater, on a motorcycle, or building scale models.</p>
         <div style="display: flex; gap: 24px; font-size: 15px;"><a class="lnk" href="#contact">Résumé ↗</a><a class="lnk" href="#contact">LinkedIn ↗</a></div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 32px;">
-        <figure class="sticker" style="margin: 0; align-self: flex-end; display: flex; flex-direction: column; gap: 8px; width: 220px; padding: 10px 10px 12px; background: #FFFFFF; border: 1px solid #EAEAEA; border-radius: 10px; box-shadow: 0 6px 18px rgba(14,14,14,0.08);">
+        <a href="about.html" class="sticker" style="text-decoration: none; margin: 0; align-self: flex-end; display: flex; flex-direction: column; gap: 8px; width: 220px; padding: 10px 10px 12px; background: #FFFFFF; border: 1px solid #EAEAEA; border-radius: 10px; box-shadow: 0 6px 18px rgba(14,14,14,0.08);">
           <img src="assets/img/avatar.jpg" alt="Angela in a dive mask, smiling" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; display: block;">
-          <figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #737373;">HI, THAT’S ME</figcaption>
-        </figure>
+          <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #737373;">HI, THAT’S ME</span>
+        </a>
         <a href="about.html" class="lnk" style="align-self: flex-end; font-size: 15px; margin-top: -16px;">Learn more about me →</a>
         <div style="display: flex; flex-direction: column; gap: 0; font-size: 15px; border-top: 1px solid #EAEAEA;">
         <div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #EAEAEA;"><span>Master of Design</span><span style="color: #737373;">Carnegie Mellon</span></div>
@@ -120,7 +143,7 @@ html.seen #welcome{display:none}
           <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #737373;">01 · 2026</span>
           <h2 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em;">Kids Emergency</h2>
           <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A3A3A;">Super Kids, an AR game that lets kids 7–10 practice emergency skills in their own home.</p>
-          <span style="font-size: 14px; color: #737373;">AR · Game design · Kids · Safety</span>
+          <span style="font-size: 14px; color: #737373;">AR · Game design · Interactive design · Prototyping · Kids · Safety</span>
         </div>
       </div>
 

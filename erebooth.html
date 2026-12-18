@@ -93,10 +93,28 @@ img{max-width:100%}
 }
 .dive-out{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .4s ease}
 .dive-out.deep{transition-duration:.6s}
-@media (hover:hover) and (pointer:fine){html.pencil,html.pencil *{cursor:none !important}}
-.pen-ring{position:absolute;pointer-events:none;overflow:visible;z-index:9998;transition:opacity .3s}
-.pen-ring path{fill:none;stroke:#2B2B29;stroke-linecap:round;transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.3,1)}
 .dive-out.on{opacity:1}
+@media (hover:hover) and (pointer:fine){html.ringcur,html.ringcur *{cursor:none !important}}
+.hero-dots{position:absolute;left:50%;width:100vw;margin-left:-50vw;top:-140px;height:calc(100% + 200px);z-index:-1;pointer-events:none}
+html.js-dots .hero::before,html.js-dots .hero::after{display:none}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:10000}
+.cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#0E0E0E;transition:opacity .2s,width .2s,height .2s,margin .2s}
+.cur-dot.is-view,.cur-dot.is-zoom{opacity:0}
+.cur-ring{width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:1px solid rgba(14,14,14,.45);display:flex;align-items:center;justify-content:center;transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),margin .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,opacity .2s}
+.cur-ring span{font:500 11px/1 Geist,Helvetica,Arial,sans-serif;color:#F4F3EF;letter-spacing:.01em}
+.cur-ring.is-link{width:34px;height:34px;margin:-17px 0 0 -17px;border-color:#0E0E0E;background:rgba(14,14,14,.06)}
+.cur-ring.is-view,.cur-ring.is-zoom{width:58px;height:58px;margin:-29px 0 0 -29px;background:#0E0E0E;border-color:#0E0E0E}
+.cur-ring.is-off,.cur-dot.is-off,html.lb-open .cur-ring,html.lb-open .cur-dot{opacity:0}
+.cur-ring.down{width:16px;height:16px;margin:-8px 0 0 -8px}
+html,body{overflow-x:clip}
+.media img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .media img{transform:scale(1.035)}
+.media{overflow:hidden}
+a.lnk,nav a,.tab,footer a{display:inline-block;transition:transform .2s ease}
+a.lnk:hover,nav a:hover,a.tab:hover,footer a:hover{transform:scale(1.06)}
+.zm img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.zm{overflow:hidden;border-radius:12px}
+.zm:hover img{transform:scale(1.02)}
 .dive-out.lite{background:linear-gradient(180deg,#F3EADF 0%,#E4D2BB 100%)}
 .dive-out.deep{background:linear-gradient(180deg,#5A3A28 0%,#2E1D14 100%)}
 </style>
